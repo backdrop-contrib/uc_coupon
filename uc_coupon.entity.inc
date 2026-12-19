@@ -50,7 +50,7 @@ class UcCouponController extends EntityPlusController {
   /**
    * @see EntityAPIController::delete()
    */
-  public function delete($ids, DatabaseTransaction $transaction = NULL) {
+  public function delete($ids, ?DatabaseTransaction $transaction = NULL) {
     parent::delete($ids, $transaction);
     db_delete('uc_coupons_orders')
     ->condition('cid', $ids, 'IN')
@@ -60,7 +60,7 @@ class UcCouponController extends EntityPlusController {
   /**
    * @see EntityAPIController::save()
    */
-  public function save($coupon, DatabaseTransaction $transaction = NULL) {
+  public function save($coupon, ?DatabaseTransaction $transaction = NULL) {
     if (empty($coupon->cid)) {
       $coupon->created = REQUEST_TIME;
       $coupon->bulk_seed = md5(uniqid());
